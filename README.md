@@ -113,12 +113,15 @@ offline: a document the delivery only points to is named, never fetched,
 and a package without a statement is called that, never cleared. The
 acceptance report and the package exports carry the statements.
 
-2.3.1 to 2.3.3 are security releases. A valid signature also requires the
+2.3.1 to 2.3.5 are security releases. A valid signature also requires the
 component versions it references to match their recorded digests, a
 malformed key no longer hangs Verify, and a stored image, chart or artifact
 set matches only when every blob below its manifest matches, recognised by
 its bytes and also in deliveries larger than the in-memory budget. A digest
-mismatch shows on the dashboard.
+mismatch shows on the dashboard. Since 2.3.4, unpacking a delivery has a
+budget for what comes out, a check started for one delivery never lands on
+another, registry answers in VS Code are limited and checked, and CSAF
+documents and VEX matching are bounded and say when they stopped.
 
 **OCM Lens 2.x is on the pre-release channel of the VS Code extension.** Open OCM
 Lens in the Extensions view and choose *Switch to Pre-Release Version*. The
