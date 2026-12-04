@@ -113,6 +113,14 @@ offline: a document the delivery only points to is named, never fetched,
 and a package without a statement is called that, never cleared. The
 acceptance report and the package exports carry the statements.
 
+Since 2.4 the SBOM fact sheets follow the BSI TR-03183-2 checks of SBOM Lens
+0.30.0: the dependencies, their completeness and the distribution licence
+gate on the primary component the SBOM describes, and the SBOM must carry no
+vulnerability information. A fact sheet says why a primary component is
+missing, an SPDX 3 SBOM shaped as the TR prints it is bound by its own
+primary component, and a VEX product hash also matches the hash of the form
+a package is delivered in.
+
 2.3.1 to 2.3.5 are security releases. A valid signature also requires the
 component versions it references to match their recorded digests, a
 malformed key no longer hangs Verify, and a stored image, chart or artifact
