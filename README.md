@@ -121,7 +121,8 @@ missing, an SPDX 3 SBOM shaped as the TR prints it is bound by its own
 primary component, and a VEX product hash also matches the hash of the form
 a package is delivered in. 2.4.1 bounds the lists the shared reader takes
 from an SBOM's cryptographic assets, and the CSV export of the package list
-quotes a package name a spreadsheet would compute.
+quotes a package name a spreadsheet would compute. 2.4.2 opens again in the
+browser and in VS Code, where 2.4.1 stayed blank.
 
 2.3.1 to 2.3.5 are security releases. A valid signature also requires the
 component versions it references to match their recorded digests, a
