@@ -122,7 +122,10 @@ primary component, and a VEX product hash also matches the hash of the form
 a package is delivered in. 2.4.1 bounds the lists the shared reader takes
 from an SBOM's cryptographic assets, and the CSV export of the package list
 quotes a package name a spreadsheet would compute. 2.4.2 opens again in the
-browser and in VS Code, where 2.4.1 stayed blank.
+browser and in VS Code, where 2.4.1 stayed blank. 2.4.3 counts the supplier a
+CycloneDX SBOM names in its metadata for the component it describes, when
+that component names none, and bounds the property lists the shared reader
+takes from an SBOM.
 
 2.3.1 to 2.3.5 are security releases. A valid signature also requires the
 component versions it references to match their recorded digests, a
