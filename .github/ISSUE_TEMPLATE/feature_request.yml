@@ -1,0 +1,24 @@
+name: Feature request
+description: Something OCM Lens should read, verify or report.
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        OCM Lens reads OCM deliveries in the browser or in VS Code; files never leave the machine. It does not build, sign or transfer deliveries.
+  - type: textarea
+    id: goal
+    attributes:
+      label: What do you want to find out or do?
+      description: The question about a delivery you want answered, or the task, and where OCM Lens stops today.
+    validations:
+      required: true
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help?
+  - type: textarea
+    id: references
+    attributes:
+      label: Specification or tooling
+      description: A link to the OCM specification section or the ocm CLI behaviour, if there is one.

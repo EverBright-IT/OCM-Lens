@@ -1,0 +1,60 @@
+name: Bug report
+description: OCM Lens shows something wrong, misses something, or fails.
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for reporting. Please do not attach real deliveries: component descriptors and archives can name internal hosts, images and keys. A trimmed descriptor or a small synthetic delivery that shows the problem is the best example. Security vulnerabilities go to the private report, not into an issue.
+  - type: dropdown
+    id: where
+    attributes:
+      label: Where do you use OCM Lens?
+      options:
+        - VS Code extension
+        - Web app at ocm-lens.everbright-it.de
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: OCM Lens version
+      description: The app shows it at the right end of its footer; VS Code also shows it in the Extensions view.
+      placeholder: "2.4.3"
+    validations:
+      required: true
+  - type: dropdown
+    id: input
+    attributes:
+      label: What did you open?
+      multiple: true
+      options:
+        - CTF archive (tar or tgz)
+        - CTF directory
+        - Component archive
+        - Component descriptor (YAML)
+        - Component version from a registry (VS Code)
+        - Something else
+  - type: input
+    id: built-with
+    attributes:
+      label: Tool that built the delivery
+      description: For example the ocm CLI and its version, or the legacy ocm CLI.
+      placeholder: "ocm CLI 0.26.0"
+  - type: textarea
+    id: what-happened
+    attributes:
+      label: What happened?
+      description: The steps, what you expected, and what you saw instead.
+    validations:
+      required: true
+  - type: textarea
+    id: example
+    attributes:
+      label: Minimal example
+      description: A trimmed descriptor or a small synthetic delivery that shows the problem. Remove anything confidential.
+  - type: input
+    id: environment
+    attributes:
+      label: Browser or VS Code version and operating system
+      placeholder: "VS Code on macOS"

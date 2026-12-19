@@ -168,10 +168,11 @@ Code shell but has its own UI and its own version line, tagged
 `ocm-lens-vX.Y.Z`. A CI gate keeps each product's bundle free of the other
 product's code.
 
-This repository is the product home for OCM Lens. **Code, issues, and merge
-requests live in the monorepo:**
-<https://gitlab.com/everbrightit-group/sbom-lens> (use the `ocm-lens` label
-for issues). Releases are tagged there. Changelogs: 2.x in
+This repository is the product home for OCM Lens. **Bugs, ideas and
+questions go to its GitHub tracker:**
+<https://github.com/EverBright-IT/OCM-Lens/issues>. Code and merge requests
+live in the monorepo, <https://gitlab.com/everbrightit-group/sbom-lens>, and
+releases are tagged there. Changelogs: 2.x in
 [apps/ocm-lens/CHANGELOG.md](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/apps/ocm-lens/CHANGELOG.md),
 1.x in the shared
 [CHANGELOG.md](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/CHANGELOG.md).
