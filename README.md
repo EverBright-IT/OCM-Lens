@@ -5,71 +5,58 @@
 
 # OCM Lens
 
-A fast, minimal viewer for [Open Component Model](https://ocm.software) (OCM)
-deliveries. Drop a CTF archive, a component archive, or a plain component
-descriptor and see what is actually inside: components, resources, references,
-the transported artifact contents, and whether digests and signatures hold.
-Everything runs client-side, in your browser or your editor; files never leave
-your machine.
+Understand an [Open Component Model](https://ocm.software) (OCM) delivery
+before you deploy it. Open a CTF archive, a component archive, or a plain
+component descriptor and see what the delivery is: which component versions
+it aggregates, what actually ships, whether it can be deployed without
+network access, and whether digests and signatures hold. Everything runs
+client-side, in your browser or your editor; files never leave your machine.
 
 **Try it:** <https://ocm-lens.everbright-it.de/app/> (a demo delivery is one
 click away). The landing page lives at <https://ocm-lens.everbright-it.de/>.
 The VS Code extension is on
 [Open VSX](https://open-vsx.org/extension/everbright-it/ocmlens) and the
 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=everbright-it.ocmlens).
-**OCM Lens 2.0 is out as a pre-release** in VS Code; see
-[below](#ocm-lens-20-pre-release).
+**OCM Lens 2.5.0 is the first 2.x on the release channel**; 1.x gets no
+further updates.
 
-![OCM Lens: the Explore view with a demo delivery loaded, showing a Helm chart resource with OCM identity, localBlob access, a verified digest, and the artifact content preview](docs/hero-explore.png)
+![OCM Lens: the delivery dashboard with component versions, transport status, reference closure, signatures and embedded SBOMs](docs/hero-dashboard.png)
 
 ## Why OCM Lens
 
-- **It reads the delivery, not just the descriptor.** Common Transport Format
-  archives (both index layouts) and component archives open directly; so do
-  standalone component descriptors (schema v2 fully, v3alpha1 best effort,
-  YAML or JSON). Component references resolve across everything you load
-  into one continuous tree.
-- **Artifact contents are visible.** Transported blobs are inspected in a Web
-  Worker: Helm charts show their file list and Chart.yaml / values.yaml
-  previews, OCI artifact sets show manifest and layer tables, text and
-  JSON/YAML blobs get previews, binaries a hex head. Raw bytes never reach
-  the UI thread.
-- **Digests are checked, not just displayed.** `genericBlobDigest/v1` and
-  `ociArtifactDigest/v1` are recomputed per resource and reported as match,
-  mismatch, or unchecked. Never guessed.
-- **Signatures verify in the browser.** Paste a public key or certificate and
-  OCM Lens recomputes the normalised descriptor digest (`jsonNormalisation`
-  v4alpha1, v3, v2) and checks the RSA signature (RSASSA-PSS and
-  PKCS1-v1_5, SHA-256/512) with the browser's own WebCrypto, verified
-  byte-for-byte against the real `ocm` CLI. No server involved, no upload.
-  Pin a trusted key once and every signed delivery verifies on open.
-- **Structural lint.** Every descriptor is checked against the spec's
-  structural rules and reports warnings (`OCM_SCHEMA_*`) without refusing
-  to load.
-- **Embedded SBOMs join the tree.** SPDX and CycloneDX SBOMs shipped inside a
-  delivery are extracted, linked to their resources, and resolved into the
-  same cascade, so a release, its components, and their SBOMs read as one
-  structure.
-- **Vulnerability communication.** Load OpenVEX documents or CSAF 2.0
-  advisories next to a delivery and see what the supplier says about known
-  vulnerabilities in the shipped packages, matched by package URL and CPE.
-  No scanner and no CVE database: the viewer shows what the vendor
-  communicates.
-- **Registry browsing (VS Code).** Pull a component version straight from an
-  OCI registry and browse it like a local delivery, SBOMs, digest verdicts,
-  and signatures included. Unresolved component references offer a
-  fetch-from-registry button prefilled from the descriptor's repository
-  contexts; private registries take a per-host token kept in VS Code secret
-  storage. Comparing two versions of a component is one command: both are
-  pulled into one panel and the diff view opens on them. Pull-only, like
-  everything else here.
-- **Analysis included.** Cross-delivery inventory, version conflicts, and a
-  release-to-release diff that also sees content changes (same version,
-  different digest). Quality reports run on declarative compliance profiles,
-  with an "OCM component essentials" preset built in. When an embedded SBOM
-  lists file checksums, *Check delivery* compares the files you were
-  actually delivered against them: match, mismatch, missing, or
-  unverifiable, plus extras the SBOM never mentioned.
+- **An honest verdict.** The dashboard says whether a delivery is
+  *self-contained*, *needs network to deploy*, or is *incomplete* because
+  stored content is missing or cut short, and names the reasons.
+- **The delivery in the spec's own terms.** The component reference graph
+  is the navigation: roots first, any depth, component versions referenced
+  twice marked as shared, cycles shown but never followed. Every artifact
+  sits in one table with its access type, transport status and digest
+  verdict, and Helm charts, OCI artifact sets and text get content previews.
+- **Digests are checked, not displayed.** Declared blob digests are
+  recomputed from the delivered bytes, down to every layer of an image,
+  whether the delivery stores it flat or as one artifact set.
+- **Signatures verify byte-exact with the ocm CLIs.** RSASSA-PSS and
+  PKCS1-v1_5, hex or PEM encoded, over `jsonNormalisation/v4alpha3`,
+  v4alpha2 and v4alpha1 from the current CLI and v3 and v2 from the legacy
+  one, with a pinned or pasted public key and the browser's own WebCrypto.
+  A valid signature also requires the component versions it references to
+  match their recorded digests.
+- **SBOMs as evidence.** Every SPDX or CycloneDX SBOM a delivery carries is
+  tied to the artifact it describes (by digest, by reference, or by
+  component), every image or binary without one is named, and each SBOM
+  gets a fact sheet with the NTIA minimum elements and the BSI TR-03183-2
+  checks.
+- **Packages and what the supplier says about them.** Every package the
+  SBOMs list, with the image or binary it ships in, searchable by name,
+  purl or CPE. OpenVEX and CSAF documents in the delivery, or added by you,
+  say what the supplier states about known vulnerabilities in them, read
+  offline. No scanner and no CVE database: a package without a statement is
+  not cleared.
+- **A delivery acceptance report.** Export the verdict, digests, signatures,
+  SBOM evidence, packages and statements as Markdown or JSON.
+- **Built for transfer-medium sizes.** Large deliveries stream from disk,
+  entries over 8 GiB parse, and digest checks beyond 256 MB run on demand
+  instead of blocking the open.
 
 ## Get it
 
@@ -77,117 +64,57 @@ The VS Code extension is on
 - **VS Code / VSCodium:** install `everbright-it.ocmlens` from
   [Open VSX](https://open-vsx.org/extension/everbright-it/ocmlens) or the
   [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=everbright-it.ocmlens).
-  It opens `component-descriptor.yaml` files and `.ctf` / component-archive
-  tars, scans the workspace for deliveries, and pulls component versions
-  straight from OCI registries.
+  It opens component descriptors and `.ctf`, `.tar` or `.tgz` deliveries,
+  turns a folder or a workspace scan into one delivery, and pulls a
+  component version straight from an OCI registry, offering the components
+  you opened last first.
 
-## OCM Lens 2.0 (pre-release)
+## Coming from 1.x
 
-OCM Lens is rebuilt as an OCM-native delivery explorer. Instead of mapping a
-delivery onto an SBOM document viewer, 2.0 shows it in the spec's own terms:
-a dashboard that answers what is in the bundle and whether it can be
-deployed without network access, the component reference graph as
-navigation, every artifact of the delivery in one table, and a Verify view
-with digest and signature checks plus an exportable delivery acceptance
-report. It reads deliveries the way the ocm CLI writes them, including
-air-gap transfers that store images and charts by value, and calls a
-delivery incomplete when a stored image lost a layer on the way.
-
-Since 2.1 it also checks the SBOMs a delivery carries: which SBOM describes
-which image or binary (by digest, by reference, or by component, each
-named for what actually matched), which software ships without one, and
-how complete each SBOM is (NTIA minimum elements, BSI TR-03183 as an
-approximation). The acceptance report carries the same evidence. A demo
-delivery shows every case.
-
-Since 2.2 it lists the packages those SBOMs name, each with the image or
-binary it ships in. Ask whether a package is in the delivery by name, purl
-or CPE, and the answer also names what could not be searched (an image
-without an SBOM, say). License identifiers are counted, versions that
-differ between artifacts are listed, and the list exports as CSV or JSON.
-
-Since 2.3 it shows what the supplier states about known vulnerabilities in
-those packages: OpenVEX and CSAF 2.0 documents the delivery carries, or that
-you add, matched to the packages by purl, CPE and file hash. It reads them
-offline: a document the delivery only points to is named, never fetched,
-and a package without a statement is called that, never cleared. The
-acceptance report and the package exports carry the statements.
-
-Since 2.4 the SBOM fact sheets follow the BSI TR-03183-2 checks of SBOM Lens
-0.30.0: the dependencies, their completeness and the distribution licence
-gate on the primary component the SBOM describes, and the SBOM must carry no
-vulnerability information. A fact sheet says why a primary component is
-missing, an SPDX 3 SBOM shaped as the TR prints it is bound by its own
-primary component, and a VEX product hash also matches the hash of the form
-a package is delivered in. 2.4.1 bounds the lists the shared reader takes
-from an SBOM's cryptographic assets, and the CSV export of the package list
-quotes a package name a spreadsheet would compute. 2.4.2 opens again in the
-browser and in VS Code, where 2.4.1 stayed blank. 2.4.3 counts the supplier a
-CycloneDX SBOM names in its metadata for the component it describes, when
-that component names none, and bounds the property lists the shared reader
-takes from an SBOM.
-
-2.3.1 to 2.3.5 are security releases. A valid signature also requires the
-component versions it references to match their recorded digests, a
-malformed key no longer hangs Verify, and a stored image, chart or artifact
-set matches only when every blob below its manifest matches, recognised by
-its bytes and also in deliveries larger than the in-memory budget. A digest
-mismatch shows on the dashboard. Since 2.3.4, unpacking a delivery has a
-budget for what comes out, a check started for one delivery never lands on
-another, registry answers in VS Code are limited and checked, and CSAF
-documents and VEX matching are bounded and say when they stopped.
-
-**OCM Lens 2.x is on the pre-release channel of the VS Code extension.** Open OCM
-Lens in the Extensions view and choose *Switch to Pre-Release Version*. The
-release channel and the hosted web app stay on 1.x (the feature list above)
-until 2.x goes stable. The Packages view takes over from the 1.x Inventory,
-Conflicts and Licenses views, and the Vulnerabilities tab brings back the
-VEX/CSAF overlay; 2.x still leaves out the Map and Diff views, custom
-compliance profiles, and comparing two registry versions. The delivery diff
-comes next. The
+OCM Lens 2.x replaces 1.x (last version 0.29.6), which gets no further
+updates: editors that follow the release channel move to 2.x, keys pinned
+in 1.x carry over, and the web app at `/app/` is 2.x, with the former
+`/beta/` address forwarding there. 2.x is rebuilt around the OCM model and
+leaves some 1.x features out: the Map and Diff views, comparing two registry
+versions, compliance profiles, and spec info tooltips. The Packages view
+takes over from Inventory, Conflicts and Licenses for a delivery, and the
+Vulnerabilities view from the VEX/CSAF overlay. One delivery is open at a
+time. The
 [changelog](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/apps/ocm-lens/CHANGELOG.md)
-lists every change. Note for Open VSX users: Open VSX lists the newest 2.x
-pre-release as its newest version, and editors that ignore the pre-release
-flag may install it directly.
-
-2.0 lives in the monorepo under
-[`apps/ocm-lens`](https://gitlab.com/everbrightit-group/sbom-lens/-/tree/main/apps/ocm-lens)
-and versions independently on its own 2.x line. Design notes:
-[docs/ocm-lens-2.md](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/docs/ocm-lens-2.md).
+lists every change.
 
 ## Where the code lives
 
 OCM Lens is developed in the
 [sbom-lens monorepo](https://gitlab.com/everbrightit-group/sbom-lens)
+under [`apps/ocm-lens`](https://gitlab.com/everbrightit-group/sbom-lens/-/tree/main/apps/ocm-lens),
 together with its sibling product
-[SBOM Lens](https://sbom-lens.everbright-it.de/), an SPDX viewer. OCM Lens
-1.x shares the viewer engine, the web UI, and the VS Code shell with SBOM
-Lens and released in lockstep with it (0.x versions). OCM Lens 2.x keeps the
-shared core (delivery walker, digests, signature verification) and the VS
-Code shell but has its own UI and its own version line, tagged
-`ocm-lens-vX.Y.Z`. A CI gate keeps each product's bundle free of the other
-product's code.
+[SBOM Lens](https://sbom-lens.everbright-it.de/), a viewer for SPDX and
+CycloneDX SBOMs. Both share the core (delivery walker, digests, signature
+verification, the SBOM readers) and the VS Code shell; OCM Lens has its own
+UI and its own version line, tagged `ocm-lens-vX.Y.Z`. A CI gate keeps each
+product's bundle free of the other product's code. Design notes:
+[docs/ocm-lens-2.md](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/docs/ocm-lens-2.md).
 
 This repository is the product home for OCM Lens. **Bugs, ideas and
 questions go to its GitHub tracker:**
 <https://github.com/EverBright-IT/OCM-Lens/issues>. Code and merge requests
 live in the monorepo, <https://gitlab.com/everbrightit-group/sbom-lens>, and
-releases are tagged there. Changelogs: 2.x in
-[apps/ocm-lens/CHANGELOG.md](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/apps/ocm-lens/CHANGELOG.md),
-1.x in the shared
-[CHANGELOG.md](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/CHANGELOG.md).
+releases are tagged there.
 
 ## Scope and limits
 
 Read-only by design: OCM Lens views and verifies deliveries, it does not
-create, sign, or transport them. Signature verification covers RSASSA-PSS and
-PKCS1-v1_5 with SHA-256/512; certificate chains, timestamping, and
-`jsonNormalisation/v1` are out of scope and reported as unverifiable rather
-than guessed. Plain `.tar` deliveries stream from disk, so multi-GB release
-bundles open, in the browser and in VS Code; blobs over 64 MB are indexed
-without a content preview (their digest verdict still runs), compressed
-`.tgz` is capped at 2 GiB decompressed. The full list, stated plainly, lives in
-[docs/ocm.md](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/docs/ocm.md).
+create, sign, or transport them, and registry access in VS Code is
+pull-only. Certificate chains, trust policies and RFC 3161 time stamps are
+shown, not validated; OpenPGP (GPG) and Sigstore signatures and the
+deprecated `jsonNormalisation/v1` are named as not checked rather than
+guessed, and a certificate is used only for its key. The browser cannot
+reach registries, which answer no cross-origin requests. Archives hold up
+to 10,000 entries, compressed `.tgz` is read up to 2 GiB decompressed (repack
+larger ones as plain `.tar`), and links inside tars are never followed. The
+full list lives in the
+[design notes](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/docs/ocm-lens-2.md).
 
 ## Security
 
