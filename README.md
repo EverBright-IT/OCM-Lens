@@ -17,8 +17,9 @@ click away). The landing page lives at <https://ocm-lens.everbright-it.de/>.
 The VS Code extension is on
 [Open VSX](https://open-vsx.org/extension/everbright-it/ocmlens) and the
 [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=everbright-it.ocmlens).
-**OCM Lens 2.5.0 is the first 2.x on the release channel**; 1.x gets no
-further updates.
+**OCM Lens 2.5.1 carries security fixes**, listed in the
+[changelog](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/apps/ocm-lens/CHANGELOG.md);
+update if you run an older version. 1.x gets no further updates.
 
 ![OCM Lens: the delivery dashboard with component versions, transport status, reference closure, signatures and embedded SBOMs](docs/hero-dashboard.png)
 
@@ -92,8 +93,8 @@ together with its sibling product
 [SBOM Lens](https://sbom-lens.everbright-it.de/), a viewer for SPDX and
 CycloneDX SBOMs. Both share the core (delivery walker, digests, signature
 verification, the SBOM readers) and the VS Code shell; OCM Lens has its own
-UI and its own version line, tagged `ocm-lens-vX.Y.Z`. A CI gate keeps each
-product's bundle free of the other product's code. Design notes:
+UI and its own version line, tagged `ocm-lens-vX.Y.Z`. A CI gate keeps the
+delivery code out of the SBOM Lens bundle. Design notes:
 [docs/ocm-lens-2.md](https://gitlab.com/everbrightit-group/sbom-lens/-/blob/main/docs/ocm-lens-2.md).
 
 This repository is the product home for OCM Lens. **Bugs, ideas and
